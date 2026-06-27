@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers at 151 Coffee | Now Hiring Fun, Passionate People</title>
+    <meta name="description" content="Join the 151 Coffee team. Fun and happiness drive our culture and music drives our speed. Explore open positions and apply today.">
+    <link rel="canonical" href="https://www.151coffee.com/careers.html">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#e63946">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="151 Coffee">
+    <meta property="og:title" content="Careers at 151 Coffee | Now Hiring">
+    <meta property="og:description" content="Fun and happiness drive our culture. Music drives our speed. Explore open positions and apply today.">
+    <meta property="og:url" content="https://www.151coffee.com/careers.html">
+    <meta property="og:image" content="https://www.151coffee.com/images/nowhiring.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Careers at 151 Coffee | Now Hiring">
+    <meta name="twitter:description" content="Fun and happiness drive our culture. Explore open positions and apply today.">
+    <meta name="twitter:image" content="https://www.151coffee.com/images/nowhiring.jpg">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Full-screen age gate layout */
+        body { overflow: hidden; }
+
+        .age-gate-page {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Video background fills the page */
+        .age-bg-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.45;
+            z-index: 0;
+        }
+
+        /* Dark overlay */
+        .age-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.55) 0%,
+                rgba(0,0,0,0.35) 50%,
+                rgba(0,0,0,0.70) 100%
+            );
+            z-index: 1;
+        }
+
+        /* Nav sits above everything */
+        nav { z-index: 100; }
+
+        /* Center card */
+        .age-gate {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            margin-top: 58px;
+        }
+
+        .age-card {
+            text-align: center;
+            max-width: 520px;
+            width: 100%;
+        }
+
+        .age-card .eyebrow {
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .age-card h1 {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            color: #fff;
+            line-height: 1.05;
+            margin-bottom: 1rem;
+        }
+        .age-card h1 span { color: var(--red); }
+
+        .age-card .sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.70);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Buttons */
+        .age-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .age-btn-yes {
+            background: var(--red);
+            color: #fff;
+            padding: 0.9rem 2.4rem;
+            border-radius: var(--radius-pill);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(230,57,70,0.35);
+        }
+        .age-btn-yes:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(230,57,70,0.45); }
+
+        .age-btn-no {
+            background: transparent;
+            color: rgba(255,255,255,0.70);
+            padding: 0.9rem 2.4rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .age-btn-no:hover { border-color: rgba(255,255,255,0.55); color: #fff; }
+
+        /* Under-18 message state */
+        .age-under {
+            display: none;
+        }
+        .age-under h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .age-under h2 span { color: var(--red); }
+        .age-under p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.68);
+            line-height: 1.7;
+            margin-bottom: 1.75rem;
+        }
+        .age-under .back-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.45);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .age-under .back-link:hover { color: rgba(255,255,255,0.8); }
+
+        @media (max-width: 480px) {
+            .age-buttons { flex-direction: column; align-items: center; }
+            .age-btn-yes, .age-btn-no { width: 100%; max-width: 280px; }
+        }
+    </style>
+</head>
+<body id="top">
+    <div class="loading-bar"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="151 Coffee logo" style="width: 3rem; height: auto;">
+                151 Coffee
+            </a>
+            <ul class="nav-links">
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="locations.html" class="nav-link">Locations</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="careers.html" class="nav-link active">Careers</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="realestate.html" class="nav-link">Real Estate</a></li>
+                <li><a id="giftCardMobileBtn" href="javascript:void(0);" class="nav-link">Gift Card</a></li>
+            </ul>
+            <a id="giftCardNavBtn" href="javascript:void(0);" class="main-menu-btn">Gift Card</a>
+            <div class="menu-toggle" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="age-gate-page">
+        <video autoplay muted loop playsinline class="age-bg-video">
+            <source src="videos/landing_bg.mp4" type="video/mp4">
+        </video>
+        <div class="age-overlay"></div>
+
+        <div class="age-gate">
+
+            <!-- Age question -->
+            <div class="age-card" id="ageQuestion">
+                <span class="eyebrow">Now Hiring</span>
+                <h1>Join <span>151 Coffee</span></h1>
+                <p class="sub">Fun and happiness drive our culture. Music drives our speed. Before we send you to our openings - are you 18 or older?</p>
+                <div class="age-buttons">
+                    <a href="https://www.workstream.us/j/224b40b5/151-coffee?referer_source=https%3A%2F%2Fwww.151coffee.com%2F"
+                       target="_blank" rel="noopener noreferrer"
+                       class="age-btn-yes">Yes, I'm 18 or older</a>
+                    <button class="age-btn-no" id="ageNo">Not quite yet</button>
+                </div>
+            </div>
+
+            <!-- Under-18 message -->
+            <div class="age-card age-under" id="ageUnder">
+                <h2>We'll See You <span>Soon.</span></h2>
+                <p>We love the enthusiasm - and honestly, that energy is exactly what 151 Coffee is about. When the time comes, we'd love to have you on the team. Come back when you're ready, and we'll save a spot for you.</p>
+                <p>In the meantime, swing through your nearest drive-thru and enjoy a good day.</p>
+                <a href="index.html" class="back-link">← Back to the homepage</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Gift Card Modal -->
+    <div id="giftCardModal" class="modal">
+        <div class="modal-content">
+            <button id="closeGiftCardModal" class="modal-close">&times;</button>
+            <div class="crisp"><iframe src="https://giftcards-151coffee-orders.crispnow.com" style="width: 100%; height: 650px; border: none;"></iframe></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelector('nav').classList.add('nav-scrolled');
+
+        document.getElementById('ageNo').addEventListener('click', function () {
+            document.getElementById('ageQuestion').style.display = 'none';
+            const under = document.getElementById('ageUnder');
+            under.style.display = 'block';
+            under.style.animation = 'fadeInUp 0.5s ease both';
+        });
+    </script>
+    <script src="cookie-consent.js"></script>
+</body>
+</html>

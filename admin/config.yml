@@ -1,0 +1,84 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+site_url: https://www.151coffee.com
+display_url: https://www.151coffee.com
+
+collections:
+  - name: drinks
+    label: Drinks & Menu Items
+    folder: content/drinks
+    create: true
+    delete: true
+    slug: "{{catSlug}}-{{name}}"
+    identifier_field: name
+    summary: "{{name}} - {{category}}"
+    sortable_fields: [category, name, menuOrder]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - Coffee
+          - Cold Brew
+          - Dirty Pops
+          - Energy
+          - Hot Food
+          - Kids
+          - Refreshers
+          - Smoothies
+          - Teas
+          - Treats
+      - { name: subtitle, label: Subtitle (flavors line), widget: string, required: false }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: image, label: Image, widget: image, required: false, media_folder: /images/drinks }
+      - name: tags
+        label: Flavor Tags
+        widget: list
+        required: false
+        field: { name: tag, label: Tag, widget: string }
+      - { name: menuOrder, label: Menu Order, widget: number, default: 99, required: false }
+
+  - name: locations
+    label: Locations
+    folder: content/locations
+    create: true
+    delete: true
+    slug: "{{name}}"
+    identifier_field: name
+    summary: "{{name}} - {{city}}, {{state}}"
+    sortable_fields: [displayOrder, name, state]
+    fields:
+      - { name: name, label: Location Name, widget: string }
+      - { name: address, label: Street Address, widget: string }
+      - { name: city, label: City, widget: string }
+      - { name: state, label: State, widget: string }
+      - { name: zip, label: Zip Code, widget: string }
+      - { name: lat, label: Latitude, widget: number, value_type: float }
+      - { name: lng, label: Longitude, widget: number, value_type: float }
+      - { name: displayOrder, label: Display Order, widget: number, default: 99 }
+
+  - name: settings
+    label: Site Settings
+    files:
+      - name: global
+        label: Global Settings
+        file: content/settings/global.yaml
+        fields:
+          - { name: phone, label: Phone Number, widget: string }
+          - { name: hours, label: Hours, widget: string }
+          - { name: email, label: Contact Email, widget: string }
+          - { name: realEstateEmail, label: Real Estate Email, widget: string }
+          - name: social
+            label: Social Links
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram URL, widget: string, required: false }
+              - { name: facebook, label: Facebook URL, widget: string, required: false }
+              - { name: tiktok, label: TikTok URL, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn URL, widget: string, required: false }

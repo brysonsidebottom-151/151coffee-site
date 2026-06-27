@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate &amp; Site Development | 151 Coffee Drive-Thru Expansion</title>
+    <meta name="description" content="151 Coffee is expanding across Texas and Kansas. We're seeking drive-thru pad sites of 25,000+ sq ft with 30,000+ vehicles per day. See our site criteria and submit your property.">
+    <link rel="canonical" href="https://www.151coffee.com/realestate.html">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#e63946">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="151 Coffee">
+    <meta property="og:title" content="Real Estate &amp; Site Development | 151 Coffee">
+    <meta property="og:description" content="151 Coffee is expanding fast. Seeking drive-thru pad sites of 25,000+ sq ft with 30,000+ VPD. See our criteria and submit your site.">
+    <meta property="og:url" content="https://www.151coffee.com/realestate.html">
+    <meta property="og:image" content="https://www.151coffee.com/images/store1.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="151 Coffee Real Estate &amp; Site Development">
+    <meta name="twitter:description" content="Seeking drive-thru pad sites across Texas &amp; Kansas. See our site criteria.">
+    <meta name="twitter:image" content="https://www.151coffee.com/images/store1.jpg">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.151coffee.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Real Estate", "item": "https://www.151coffee.com/realestate.html" }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── Hero ── */
+        .re-hero {
+            margin-top: 58px;
+            background-color: #e63946;
+            background-image: radial-gradient(rgba(255,255,255,0.18) 2px, transparent 2.5px);
+            background-size: 26px 26px;
+            position: relative;
+            padding: 6rem 0 5rem;
+            text-align: center;
+        }
+        .re-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(120% 60% at 50% 0%,   rgba(255,255,255,0.22) 0%, transparent 55%),
+                radial-gradient(120% 60% at 50% 100%, rgba(255,255,255,0.14) 0%, transparent 55%),
+                radial-gradient(60%  100% at 0%   50%, rgba(255,255,255,0.10) 0%, transparent 55%),
+                radial-gradient(60%  100% at 100% 50%, rgba(255,255,255,0.10) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .re-hero-content { position: relative; z-index: 1; }
+        .re-hero .eyebrow {
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.30);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+        }
+        .re-hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+        .re-hero p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.82);
+            max-width: 540px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        .re-hero a.btn-white {
+            display: inline-block;
+            background: #fff;
+            color: var(--red);
+            padding: 0.85rem 2.2rem;
+            border-radius: var(--radius-pill);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .re-hero a.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+
+        /* ── Overview ── */
+        .re-overview {
+            background: var(--black);
+            padding: var(--section-pad);
+        }
+        .re-overview-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .re-overview-text h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .re-overview-text h2 span { color: var(--red); }
+        .re-overview-text p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            line-height: 1.75;
+            color: rgba(255,255,255,0.62);
+            margin-bottom: 1rem;
+        }
+        .re-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        .re-stat {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 1.25rem 1.4rem;
+            transition: border-color 0.2s;
+        }
+        .re-stat:hover { border-color: rgba(230,57,70,0.35); }
+        .re-stat-num {
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+        .re-stat-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.50);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+        .re-map-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            background: #1a1a1a;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .re-map-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .re-map-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius);
+            pointer-events: none;
+        }
+
+        /* ── Criteria ── */
+        .re-criteria {
+            background: #161616;
+            padding: var(--section-pad);
+        }
+        .re-criteria .section-header h1 { color: #fff; }
+        .re-criteria .section-header p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.55);
+            margin-top: 0.75rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+        .criteria-card {
+            background: linear-gradient(165deg, rgba(28,22,23,0.85) 0%, rgba(18,14,15,0.70) 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 2rem 1.75rem;
+            transition: border-color 0.22s, box-shadow 0.22s;
+        }
+        .criteria-card:hover {
+            border-color: rgba(230,57,70,0.40);
+            box-shadow: 0 8px 32px rgba(230,57,70,0.10);
+        }
+        .criteria-icon {
+            font-size: 2rem;
+            margin-bottom: 1.1rem;
+            display: block;
+        }
+        .criteria-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: none;
+            letter-spacing: normal;
+            margin-bottom: 0.6rem;
+        }
+        .criteria-card p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.52);
+            margin: 0;
+        }
+
+        /* ── Ideal Site ── */
+        .re-ideal {
+            background-color: #e63946;
+            background-image: radial-gradient(rgba(255,255,255,0.18) 2px, transparent 2.5px);
+            background-size: 26px 26px;
+            position: relative;
+            padding: var(--section-pad);
+        }
+        .re-ideal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(120% 60% at 50% 0%,   rgba(255,255,255,0.22) 0%, transparent 55%),
+                radial-gradient(120% 60% at 50% 100%, rgba(255,255,255,0.14) 0%, transparent 55%),
+                radial-gradient(60%  100% at 0%   50%, rgba(255,255,255,0.10) 0%, transparent 55%),
+                radial-gradient(60%  100% at 100% 50%, rgba(255,255,255,0.10) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .re-ideal .container { position: relative; z-index: 1; }
+        .re-ideal .section-header h1 { color: #fff; }
+        .ideal-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem;
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .ideal-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(0,0,0,0.18);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 14px;
+            padding: 1.25rem 1.4rem;
+            backdrop-filter: blur(8px);
+        }
+        .ideal-check {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            background: rgba(255,255,255,0.22);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.1rem;
+        }
+        .ideal-check svg {
+            width: 12px;
+            height: 12px;
+            stroke: #fff;
+            stroke-width: 2.5;
+            fill: none;
+        }
+        .ideal-item p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: rgba(255,255,255,0.88);
+            margin: 0;
+        }
+
+        /* ── Locations Snapshot ── */
+        .re-locations {
+            background: var(--black);
+            padding: var(--section-pad);
+        }
+        .re-locations .section-header h1 { color: #fff; }
+        .re-locations .section-header p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.52);
+            margin-top: 0.75rem;
+        }
+        .re-location-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 2.5rem;
+            justify-content: center;
+        }
+        .re-location-tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 999px;
+            padding: 0.45rem 1.1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.70);
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .re-location-tag:hover { border-color: var(--red); color: #fff; }
+        .re-location-tag.expanding {
+            background: rgba(230,57,70,0.12);
+            border-color: rgba(230,57,70,0.35);
+            color: var(--red);
+        }
+
+        /* ── Contact ── */
+        .re-contact {
+            background: #161616;
+            padding: var(--section-pad);
+        }
+        .re-contact .section-header h1 { color: #fff; }
+        .re-contact-inner { max-width: 760px; margin: 3rem auto 0; }
+        .re-contact-or {
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.35);
+            margin: 1.5rem 0 0.5rem;
+        }
+        .re-contact-email {
+            display: block;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--red);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .re-contact-email:hover { opacity: 0.8; }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .re-overview-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+            .criteria-grid { grid-template-columns: 1fr 1fr; }
+            .ideal-list { grid-template-columns: 1fr; }
+            .re-contact-form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .criteria-grid { grid-template-columns: 1fr; }
+            .re-stats { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+    <script>if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim');}</script>
+</head>
+<body id="top">
+    <div class="loading-bar"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="151 Coffee logo" style="width: 3rem; height: auto;">
+                151 Coffee
+            </a>
+            <ul class="nav-links">
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="locations.html" class="nav-link">Locations</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="careers.html" class="nav-link">Careers</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="realestate.html" class="nav-link active">Real Estate</a></li>
+                <li><a id="giftCardMobileBtn" href="javascript:void(0);" class="nav-link">Gift Card</a></li>
+            </ul>
+            <a id="giftCardNavBtn" href="javascript:void(0);" class="main-menu-btn">Gift Card</a>
+            <div class="menu-toggle" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="re-hero">
+        <div class="re-hero-content container">
+            <span class="eyebrow">Est. 2017</span>
+            <h1>Here We Grow Again.</h1>
+            <p>151 Coffee is expanding rapidly across the country. If you have a site that fits our criteria, we want to hear from you.</p>
+            <a href="#contact" class="btn-white">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="re-overview">
+        <div class="container">
+            <div class="re-overview-inner">
+                <div class="re-overview-text">
+                    <h2>A Brand Built<br>for <span>Fast Growth.</span></h2>
+                    <p>151 Coffee currently operates 16 locations across the Dallas-Fort Worth metro and Kansas City metro areas, with 4 more stores opening in 2026 and many more in the pipeline.</p>
+                    <p>Founded and funded by Mark Wattles - who built a 2,000-store retail chain, co-founded HomeAdvisor, and scaled Firebirds Wood Fired Grill to 45 locations - 151 Coffee is built to grow fast without losing what makes it special.</p>
+                    <div class="re-stats">
+                        <div class="re-stat">
+                            <div class="re-stat-num">16</div>
+                            <div class="re-stat-label">Open Locations</div>
+                        </div>
+                        <div class="re-stat">
+                            <div class="re-stat-num">4+</div>
+                            <div class="re-stat-label">Opening in 2026</div>
+                        </div>
+                        <div class="re-stat">
+                            <div class="re-stat-num">500</div>
+                            <div class="re-stat-label">Goal by 2028</div>
+                        </div>
+                        <div class="re-stat">
+                            <div class="re-stat-num">950<span style="font-size:1.1rem">sf</span></div>
+                            <div class="re-stat-label">Building Footprint</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="re-map-img">
+                    <img loading="lazy" decoding="async" src="https://static.wixstatic.com/media/b45796_b6c019a088b74b3ba49d658de7304879~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,usm_0.66_1.00_0.01/350630772_586994276756053_9082157421413125565_n.jpg" alt="151 Coffee store exterior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Site Criteria -->
+    <section class="re-criteria" id="criteria">
+        <div class="container">
+            <div class="section-header">
+                <h1>Property Site Criteria</h1>
+                <p>We need a minimum of 25-30k sq ft of usable land for our prototype 950 sq ft building plus 800 sq ft of covered exterior seating.</p>
+            </div>
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <span class="criteria-icon"></span>
+                    <h3>Building Footprint</h3>
+                    <p>950 sq ft kitchen building with an additional 800 sq ft covered patio area. Small footprint, big output.</p>
+                </div>
+                <div class="criteria-card">
+                    <span class="criteria-icon"></span>
+                    <h3>Land Requirement</h3>
+                    <p>Minimum 25,000 sq ft of usable land. 151 Coffee can fit on pads as small as 25,000 SF - ideal for outparcels and infill sites.</p>
+                </div>
+                <div class="criteria-card">
+                    <span class="criteria-icon"></span>
+                    <h3>Traffic Count</h3>
+                    <p>Seeking sites with traffic counts greater than 30,000 vehicles per day (VPD) with good ingress and egress.</p>
+                </div>
+                <div class="criteria-card">
+                    <span class="criteria-icon"></span>
+                    <h3>Drive-Thru Access</h3>
+                    <p>Optimized for drive-thru traffic flow. Easy in, easy out - speed is central to the 151 model.</p>
+                </div>
+                <div class="criteria-card">
+                    <span class="criteria-icon"></span>
+                    <h3>Target Markets</h3>
+                    <p>Currently expanding in DFW and Kansas City metros. Actively seeking new markets with strong suburban and commuter traffic.</p>
+                </div>
+                <div class="criteria-card">
+                    <span class="criteria-icon"></span>
+                    <h3>Pad or Ground Lease</h3>
+                    <p>Open to outparcel pads, ground leases, and build-to-suit opportunities. Flexible on deal structure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ideal Site Checklist -->
+    <section class="re-ideal">
+        <div class="container">
+            <div class="section-header">
+                <h1>Our Ideal Drive-Thru Site</h1>
+            </div>
+            <div class="ideal-list">
+                <div class="ideal-item">
+                    <div class="ideal-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+                    <p>950 SF kitchen building with 800 SF covered patio</p>
+                </div>
+                <div class="ideal-item">
+                    <div class="ideal-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+                    <p>Pad sites as small as 25,000 SF</p>
+                </div>
+                <div class="ideal-item">
+                    <div class="ideal-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+                    <p>Traffic count greater than 30,000 VPD</p>
+                </div>
+                <div class="ideal-item">
+                    <div class="ideal-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+                    <p>Strong ingress and egress from main road</p>
+                </div>
+                <div class="ideal-item">
+                    <div class="ideal-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+                    <p>High-visibility corner or outparcel location preferred</p>
+                </div>
+                <div class="ideal-item">
+                    <div class="ideal-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+                    <p>Suburban and commuter-heavy demographics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Markets -->
+    <section class="re-locations">
+        <div class="container">
+            <div class="section-header">
+                <h1>Current &amp; Target Markets</h1>
+                <p>Open in DFW and Kansas City. Actively expanding to new metros.</p>
+            </div>
+            <div class="re-location-tags">
+                <span class="re-location-tag">North Richland Hills, TX</span>
+                <span class="re-location-tag">Flower Mound, TX</span>
+                <span class="re-location-tag">Plano, TX</span>
+                <span class="re-location-tag">Roanoke, TX</span>
+                <span class="re-location-tag">Haltom City, TX</span>
+                <span class="re-location-tag">Lewisville, TX</span>
+                <span class="re-location-tag">Coppell, TX</span>
+                <span class="re-location-tag">Keller, TX</span>
+                <span class="re-location-tag">Rowlett, TX</span>
+                <span class="re-location-tag">Burleson, TX</span>
+                <span class="re-location-tag">Westworth Village, TX</span>
+                <span class="re-location-tag">The Colony, TX</span>
+                <span class="re-location-tag">Tanger Outlets, TX</span>
+                <span class="re-location-tag">Lawrence, KS</span>
+                <span class="re-location-tag">Manhattan, KS</span>
+                <span class="re-location-tag">Overland Park, KS</span>
+                <span class="re-location-tag expanding">+ New Markets Coming</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="re-contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h1>For More Information</h1>
+            </div>
+            <div class="re-contact-inner">
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" onsubmit="handleRESubmit(event)">
+                        <div class="form-header">
+                            <h3>Real Estate Inquiry</h3>
+                            <p>Contact Mark Wattles directly about site opportunities across our target markets.</p>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="re-firstName">First Name</label>
+                                <input type="text" id="re-firstName" placeholder="First" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="re-lastName">Last Name</label>
+                                <input type="text" id="re-lastName" placeholder="Last" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="re-email">Email Address</label>
+                                <input type="email" id="re-email" placeholder="you@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="re-phone">Phone Number</label>
+                                <input type="tel" id="re-phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="re-site">Property Address / Market</label>
+                            <input type="text" id="re-site" placeholder="Address or city you're submitting">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="re-message">Site Details</label>
+                            <textarea id="re-message" placeholder="Tell us about your site - size, traffic count, current use, deal structure..."></textarea>
+                        </div>
+                        <button type="submit" class="form-submit"><span>Submit Inquiry</span></button>
+                    </form>
+                </div>
+                <div class="re-contact-or">or email us directly</div>
+                <a href="mailto:RealEstate@151Coffee.com" class="re-contact-email">RealEstate@151Coffee.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content" style="padding: 2rem; border: 2px solid var(--red); border-radius: 24px;">
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="https://www.workstream.us/j/224b40b5/151-coffee?referer_source=https%3A%2F%2Fwww.151coffee.com%2F" target="_blank" rel="noopener noreferrer">Careers</a></li>
+                        <li><a href="index.html#contact">Partnerships</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social-section">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.tiktok.com/@151coffee" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                        <li><a href="https://www.facebook.com/151coffee/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/151coffee/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/151-coffee" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:Contact@151Coffee.com">Contact</a></li>
+                        <li><a href="tel:+16823252124">Call Us</a></li>
+                        <li><a href="mailto:Contact@151Coffee.com">Support</a></li>
+                        <li><a href="mailto:Contact@151Coffee.com">Check Gift Card</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="https://www.facebook.com/151coffee/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                    <a href="https://www.tiktok.com/@151coffee" target="_blank" rel="noopener noreferrer" aria-label="TikTok">tt</a>
+                    <a href="https://www.linkedin.com/company/151-coffee" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                    <a href="https://www.instagram.com/151coffee/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+                </div>
+                <div class="footer-gc">
+                    <button id="giftCardFooterBtn" class="gc-btn">Check Gift Card Balance</button>
+                </div>
+                <div class="footer-credits">
+                    <p>&copy; 151 Coffee, LLC. It's a Good Day to Have a Good Day.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Gift Card Modal -->
+    <div id="giftCardModal" class="modal">
+        <div class="modal-content">
+            <button id="closeGiftCardModal" class="modal-close">&times;</button>
+            <div class="crisp"><iframe src="https://giftcards-151coffee-orders.crispnow.com" style="width: 100%; height: 650px; border: none;"></iframe></div>
+        </div>
+    </div>
+
+    <script>
+        function handleRESubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            btn.textContent = 'Sent!';
+            btn.style.background = '#2a9d5c';
+            setTimeout(() => { btn.textContent = 'Submit Inquiry'; btn.style.background = ''; }, 3000);
+        }
+    </script>
+    <script src="script.js"></script>
+    <script src="animations.js"></script>
+    <script src="cookie-consent.js"></script>
+</body>
+</html>

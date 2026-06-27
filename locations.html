@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations | 151 Coffee - Drive-Thru Coffee in Texas &amp; Kansas</title>
+    <meta name="description" content="Find a 151 Coffee drive-thru near you. 15 locations across the Dallas-Fort Worth metro in Texas and in Kansas - including Plano, Keller, Coppell, Lewisville, Lawrence, Manhattan &amp; Overland Park.">
+    <link rel="canonical" href="https://www.151coffee.com/locations.html">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#e63946">
+    <meta name="geo.region" content="US-TX">
+    <meta name="geo.placename" content="Dallas-Fort Worth, Texas">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="151 Coffee">
+    <meta property="og:title" content="151 Coffee Locations - Texas &amp; Kansas">
+    <meta property="og:description" content="15 drive-thru coffee locations across Texas and Kansas. Find the 151 Coffee nearest you.">
+    <meta property="og:url" content="https://www.151coffee.com/locations.html">
+    <meta property="og:image" content="https://www.151coffee.com/images/store1.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="151 Coffee Locations">
+    <meta name="twitter:description" content="15 drive-thru coffee locations across Texas and Kansas.">
+    <meta name="twitter:image" content="https://www.151coffee.com/images/store1.jpg">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <style>
+        /* ── Seamless polka-dot wrapper ── */
+        .loc-bg {
+            background-color: #e63946;
+            background-image: radial-gradient(rgba(255,255,255,0.18) 2px, transparent 2.5px);
+            background-size: 26px 26px;
+            position: relative;
+        }
+        .loc-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(120% 40% at 50% 0%,   rgba(255,255,255,0.22) 0%, transparent 55%),
+                radial-gradient(120% 50% at 50% 100%, rgba(255,255,255,0.14) 0%, transparent 55%),
+                radial-gradient(50%  100% at 0%   50%, rgba(255,255,255,0.10) 0%, transparent 55%),
+                radial-gradient(50%  100% at 100% 50%, rgba(255,255,255,0.10) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .loc-bg > * { position: relative; z-index: 1; }
+
+        /* ── Location Hero ── */
+        .loc-hero {
+            margin-top: 58px;
+            position: relative;
+            height: 38vh;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: var(--black);
+        }
+        .loc-hero .hero-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            opacity: 0.65;
+        }
+        .loc-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                rgba(0,0,0,0.40) 0%,
+                rgba(0,0,0,0.25) 50%,
+                rgba(0,0,0,0.55) 100%);
+        }
+        .loc-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .loc-hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 0.6rem;
+        }
+        .loc-hero p {
+            color: rgba(255,255,255,0.80);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+        .loc-count {
+            display: inline-block;
+            margin-top: 1.5rem;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 999px;
+            padding: 0.38rem 1.1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* ── Map Section ── */
+        .loc-map-section {
+            background: none;
+            padding: 4rem 0;
+        }
+        .loc-map-section .section-header h1 { color: #fff; }
+
+        /* ── Grid Section ── */
+        .loc-grid-section {
+            background: none;
+            padding: 0 0 5rem;
+        }
+        .loc-state-group {
+            margin-bottom: 3rem;
+        }
+        .loc-state-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid rgba(255,255,255,0.22);
+        }
+        .loc-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 1rem;
+        }
+        .loc-card {
+            background: linear-gradient(165deg, rgba(32,24,25,0.90) 0%, rgba(20,15,16,0.75) 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 1.5rem 1.4rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+            text-decoration: none;
+        }
+        .loc-card:hover {
+            border-color: rgba(230,57,70,0.45);
+            box-shadow: 0 8px 28px rgba(230,57,70,0.10);
+        }
+        .loc-card-city {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.15rem;
+        }
+        .loc-card-addr {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.48);
+            line-height: 1.55;
+            flex: 1;
+        }
+        .loc-card-cta {
+            margin-top: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: gap 0.2s ease, color 0.2s ease;
+            width: fit-content;
+        }
+        .loc-card-cta:hover { gap: 0.6rem; color: #fff; }
+        .loc-card-cta svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+
+        /* ── Divider between map and grid ── */
+        .loc-divider {
+            background: none;
+            padding: 0 0 1rem;
+        }
+        .loc-divider hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.18);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .loc-bg { margin-top: 58px !important; }
+            .loc-hero { padding: 4rem 0 3.5rem; }
+            .loc-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .loc-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- Structured Data: Locations & Breadcrumb -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.151coffee.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Locations",
+          "item": "https://www.151coffee.com/locations.html"
+        }
+      ]
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#north-richland-hills",
+      "name": "151 Coffee North Richland Hills",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6244 Rufe Snow Dr",
+        "addressLocality": "North Richland Hills",
+        "addressRegion": "TX",
+        "postalCode": "76148",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.8580904,
+        "longitude": -97.2378174
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=32.8580904,-97.2378174"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#flower-mound",
+      "name": "151 Coffee Flower Mound",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3343 Long Prairie Rd",
+        "addressLocality": "Flower Mound",
+        "addressRegion": "TX",
+        "postalCode": "75022",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.0309506,
+        "longitude": -97.0705513
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=33.0309506,-97.0705513"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#plano",
+      "name": "151 Coffee Plano",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1151 Preston Rd",
+        "addressLocality": "Plano",
+        "addressRegion": "TX",
+        "postalCode": "75093",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.041912,
+        "longitude": -96.7943275
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=33.041912,-96.7943275"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#roanoke",
+      "name": "151 Coffee Roanoke",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1200 US-377",
+        "addressLocality": "Roanoke",
+        "addressRegion": "TX",
+        "postalCode": "76262",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.0125118,
+        "longitude": -97.2200814
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=33.0125118,-97.2200814"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#alliance",
+      "name": "151 Coffee Alliance",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "9301 N Fwy",
+        "addressLocality": "Fort Worth",
+        "addressRegion": "TX",
+        "postalCode": "76177",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.8056952,
+        "longitude": -97.275202
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=32.8056952,-97.275202"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#lewisville",
+      "name": "151 Coffee Lewisville",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "720 W Main St",
+        "addressLocality": "Lewisville",
+        "addressRegion": "TX",
+        "postalCode": "75067",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.0458472,
+        "longitude": -97.0111036
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=33.0458472,-97.0111036"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#coppell",
+      "name": "151 Coffee Coppell",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "131 S Denton Tap Rd",
+        "addressLocality": "Coppell",
+        "addressRegion": "TX",
+        "postalCode": "75019",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.9679663,
+        "longitude": -96.9941574
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=32.9679663,-96.9941574"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#keller",
+      "name": "151 Coffee Keller",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1510 Keller Pkwy",
+        "addressLocality": "Keller",
+        "addressRegion": "TX",
+        "postalCode": "76248",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.933998,
+        "longitude": -97.2174392
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=32.933998,-97.2174392"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#rowlett",
+      "name": "151 Coffee Rowlett",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3525 Lakeview Pkwy",
+        "addressLocality": "Rowlett",
+        "addressRegion": "TX",
+        "postalCode": "75088",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.907404,
+        "longitude": -96.567121
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=32.907404,-96.567121"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#burleson",
+      "name": "151 Coffee Burleson",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1484 SW Wilshire Blvd",
+        "addressLocality": "Burleson",
+        "addressRegion": "TX",
+        "postalCode": "76028",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.5209435,
+        "longitude": -97.3477463
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=32.5209435,-97.3477463"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#westworth-village",
+      "name": "151 Coffee Westworth Village",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6720 Westworth Blvd",
+        "addressLocality": "Westworth Village",
+        "addressRegion": "TX",
+        "postalCode": "76114",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.7642639,
+        "longitude": -97.4099758
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=32.7642639,-97.4099758"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#lawrence",
+      "name": "151 Coffee Lawrence",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1533 W 23rd St",
+        "addressLocality": "Lawrence",
+        "addressRegion": "KS",
+        "postalCode": "66046",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.9424193,
+        "longitude": -95.2543922
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=38.9424193,-95.2543922"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#the-colony",
+      "name": "151 Coffee The Colony",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4580 Destination Dr",
+        "addressLocality": "The Colony",
+        "addressRegion": "TX",
+        "postalCode": "75056",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.079624,
+        "longitude": -96.8562017
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=33.079624,-96.8562017"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#manhattan",
+      "name": "151 Coffee Manhattan",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "900 N 3rd St",
+        "addressLocality": "Manhattan",
+        "addressRegion": "KS",
+        "postalCode": "66502",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 39.1880443,
+        "longitude": -96.5598186
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=39.1880443,-96.5598186"
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://www.151coffee.com/locations.html#overland-park",
+      "name": "151 Coffee Overland Park",
+      "image": "https://www.151coffee.com/images/store1.jpg",
+      "url": "https://www.151coffee.com/locations.html",
+      "telephone": "+1-682-325-2124",
+      "priceRange": "$",
+      "servesCuisine": [
+        "Coffee",
+        "Breakfast"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.151coffee.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "9180 Metcalf Ave",
+        "addressLocality": "Overland Park",
+        "addressRegion": "KS",
+        "postalCode": "66212",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.9624981,
+        "longitude": -94.6677576
+      },
+      "hasMap": "https://www.google.com/maps/dir/?api=1&destination=38.9624981,-94.6677576"
+    }
+  ]
+}
+    </script>
+    <script>if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim');}</script>
+</head>
+<body id="top">
+    <div class="loading-bar"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="151 Coffee logo" style="width: 3rem; height: auto;">
+                151 Coffee
+            </a>
+            <ul class="nav-links">
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="locations.html" class="nav-link active">Locations</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="careers.html" class="nav-link">Careers</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="realestate.html" class="nav-link">Real Estate</a></li>
+                <li><a id="giftCardMobileBtn" href="javascript:void(0);" class="nav-link">Gift Card</a></li>
+            </ul>
+            <a id="giftCardNavBtn" href="javascript:void(0);" class="main-menu-btn">Gift Card</a>
+            <div class="menu-toggle" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="loc-hero">
+        <video autoplay muted loop playsinline class="hero-bg">
+            <source src="videos/landing_bg.mp4" type="video/mp4">
+        </video>
+        <div class="loc-hero-content container">
+            <h1>Find Your 151</h1>
+            <p>Texas &amp; Kansas - more coming soon.</p>
+        </div>
+    </section>
+
+    <div class="loc-bg">
+
+    <!-- Map Locator -->
+    <section class="loc-map-section">
+        <div class="container">
+            <div class="locator">
+                <div class="locator__panel">
+                    <div class="locator__search">
+                        <input type="text" id="locator-search" aria-label="Search locations by city, state, or zip" placeholder="Search by city, state, or zip...">
+                    </div>
+                    <div class="locator__list" id="locator-list"></div>
+                </div>
+                <div class="locator__map" id="locator-map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="loc-divider">
+        <div class="container"><hr></div>
+    </div>
+
+    <!-- Location Cards Grid -->
+    <section class="loc-grid-section">
+        <div class="container">
+
+            <!-- Texas -->
+            <div class="loc-state-group">
+                <div class="loc-state-label">Texas - 13 Locations</div>
+                <div class="loc-cards">
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.8580904,-97.2378174" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">North Richland Hills</div>
+                        <div class="loc-card-addr">6244 Rufe Snow Dr<br>North Richland Hills, TX 76148</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=33.0309506,-97.0705513" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Flower Mound</div>
+                        <div class="loc-card-addr">3343 Long Prairie Rd<br>Flower Mound, TX 75022</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=33.0419120,-96.7943275" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Plano</div>
+                        <div class="loc-card-addr">1151 Preston Rd<br>Plano, TX 75093</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=33.0125118,-97.2200814" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Roanoke</div>
+                        <div class="loc-card-addr">1200 US-377<br>Roanoke, TX 76262</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.8056952,-97.2752020" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Alliance</div>
+                        <div class="loc-card-addr">9301 N Fwy<br>Fort Worth, TX 76177</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=33.0458472,-97.0111036" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Lewisville</div>
+                        <div class="loc-card-addr">720 W Main St<br>Lewisville, TX 75067</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.9679663,-96.9941574" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Coppell</div>
+                        <div class="loc-card-addr">131 S Denton Tap Rd<br>Coppell, TX 75019</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.9339980,-97.2174392" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Keller</div>
+                        <div class="loc-card-addr">1510 Keller Pkwy<br>Keller, TX 76248</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.9074040,-96.5671210" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Rowlett</div>
+                        <div class="loc-card-addr">3525 Lakeview Pkwy<br>Rowlett, TX 75088</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.5209435,-97.3477463" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Burleson</div>
+                        <div class="loc-card-addr">1484 SW Wilshire Blvd<br>Burleson, TX 76028</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.7642639,-97.4099758" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Westworth Village</div>
+                        <div class="loc-card-addr">6720 Westworth Blvd<br>Westworth Village, TX 76114</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=33.0796240,-96.8562017" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">The Colony</div>
+                        <div class="loc-card-addr">4580 Destination Dr<br>The Colony, TX 75056</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=32.7642639,-97.4099758" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Tanger Outlets</div>
+                        <div class="loc-card-addr">15865 N Fwy<br>Fort Worth, TX 76177</div>
+                        <span class="loc-card-cta">Coming Soon!</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kansas -->
+            <div class="loc-state-group">
+                <div class="loc-state-label">Kansas - 3 Locations</div>
+                <div class="loc-cards">
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=38.9424193,-95.2543922" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Lawrence</div>
+                        <div class="loc-card-addr">1533 W 23rd St<br>Lawrence, KS 66046</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=39.1880443,-96.5598186" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Manhattan</div>
+                        <div class="loc-card-addr">900 N 3rd St<br>Manhattan, KS 66502</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                    <a class="loc-card" href="https://www.google.com/maps/dir/?api=1&destination=38.9624981,-94.6677576" target="_blank" rel="noopener noreferrer">
+                        <div class="loc-card-city">Overland Park</div>
+                        <div class="loc-card-addr">9180 Metcalf Ave<br>Overland Park, KS 66212</div>
+                        <span class="loc-card-cta">Get Directions <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    </div><!-- /.loc-bg -->
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content" style="padding: 2rem; border: 2px solid var(--red); border-radius: 24px;">
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="https://www.workstream.us/j/224b40b5/151-coffee?referer_source=https%3A%2F%2Fwww.151coffee.com%2F" target="_blank" rel="noopener noreferrer">Careers</a></li>
+                        <li><a href="index.html#contact">Partnerships</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social-section">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.tiktok.com/@151coffee" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                        <li><a href="https://www.facebook.com/151coffee/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/151coffee/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/151-coffee" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:Contact@151Coffee.com">Contact</a></li>
+                        <li><a href="tel:+16823252124">Call Us</a></li>
+                        <li><a href="mailto:Contact@151Coffee.com">Support</a></li>
+                        <li><a href="mailto:Contact@151Coffee.com">Check Gift Card</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="https://www.facebook.com/151coffee/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                    <a href="https://www.tiktok.com/@151coffee" target="_blank" rel="noopener noreferrer" aria-label="TikTok">tt</a>
+                    <a href="https://www.linkedin.com/company/151-coffee" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                    <a href="https://www.instagram.com/151coffee/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+                </div>
+                <div class="footer-gc">
+                    <button id="giftCardFooterBtn" class="gc-btn">Check Gift Card Balance</button>
+                </div>
+                <div class="footer-credits">
+                    <p>&copy; 151 Coffee, LLC. It's a Good Day to Have a Good Day.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Gift Card Modal -->
+    <div id="giftCardModal" class="modal">
+        <div class="modal-content">
+            <button id="closeGiftCardModal" class="modal-close">&times;</button>
+            <div class="crisp"><iframe src="https://giftcards-151coffee-orders.crispnow.com" style="width: 100%; height: 650px; border: none;"></iframe></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="locator.js"></script>
+    <script src="script.js"></script>
+    <script src="animations.js"></script>
+    <script src="cookie-consent.js"></script>
+</body>
+</html>

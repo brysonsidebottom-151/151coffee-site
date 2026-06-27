@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>151 Coffee | Drive-Thru Coffee, Cold Brew &amp; Energy Drinks</title>
+    <meta name="description" content="151 Coffee is a fast drive-thru coffee shop serving handcrafted espresso, cold brew, blended energy drinks, smoothies, teas &amp; breakfast across Texas and Kansas. It's a good day to have a good day.">
+    <link rel="canonical" href="https://www.151coffee.com/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="151 Coffee">
+    <meta name="theme-color" content="#e63946">
+    <meta name="geo.region" content="US-TX">
+    <meta name="geo.placename" content="Dallas-Fort Worth, Texas">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="151 Coffee">
+    <meta property="og:title" content="151 Coffee | Drive-Thru Coffee, Cold Brew &amp; Energy Drinks">
+    <meta property="og:description" content="Handcrafted espresso, cold brew, blended energy drinks, smoothies &amp; breakfast - fast, from the 151 Coffee drive-thru. Across Texas &amp; Kansas.">
+    <meta property="og:url" content="https://www.151coffee.com/">
+    <meta property="og:image" content="https://www.151coffee.com/images/splash1.jpg">
+    <meta property="og:image:alt" content="151 Coffee drive-thru location">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="151 Coffee | Drive-Thru Coffee, Cold Brew &amp; Energy Drinks">
+    <meta name="twitter:description" content="Handcrafted espresso, cold brew, blended energy drinks, smoothies &amp; breakfast - fast, from the 151 Coffee drive-thru.">
+    <meta name="twitter:image" content="https://www.151coffee.com/images/splash1.jpg">
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <!-- Structured Data: Organization, Website & FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.151coffee.com/#organization",
+          "name": "151 Coffee",
+          "legalName": "151 Coffee, LLC",
+          "url": "https://www.151coffee.com/",
+          "logo": "https://www.151coffee.com/images/logo.png",
+          "image": "https://www.151coffee.com/images/splash1.jpg",
+          "description": "151 Coffee is a fast drive-thru coffee concept serving handcrafted espresso, cold brew, and blended energy drinks across Texas and Kansas.",
+          "slogan": "It's a Good Day to Have a Good Day.",
+          "foundingDate": "2017",
+          "founder": { "@type": "Person", "name": "Mark Wattles" },
+          "email": "Contact@151Coffee.com",
+          "telephone": "+1-682-325-2124",
+          "areaServed": ["Texas", "Kansas"],
+          "sameAs": [
+            "https://www.facebook.com/151coffee/",
+            "https://www.instagram.com/151coffee/",
+            "https://www.tiktok.com/@151coffee",
+            "https://www.linkedin.com/company/151-coffee"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.151coffee.com/#website",
+          "url": "https://www.151coffee.com/",
+          "name": "151 Coffee",
+          "publisher": { "@id": "https://www.151coffee.com/#organization" },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.151coffee.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is 151 Coffee?",
+              "acceptedAnswer": { "@type": "Answer", "text": "151 Coffee is a drive-thru coffee concept founded in 2017. We serve the best-tasting handcrafted coffee, cold brew, and blended energy drinks faster than anyone - all built around our motto, 'It's a good day to have a good day.'" }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is 151 Coffee located?",
+              "acceptedAnswer": { "@type": "Answer", "text": "151 Coffee operates 15+ drive-thru locations across the Dallas-Fort Worth metro in Texas and in Kansas, including Lawrence, Manhattan, and Overland Park. Use our locations page to find the store nearest you." }
+            },
+            {
+              "@type": "Question",
+              "name": "What does 151 Coffee serve?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Our menu includes handcrafted espresso drinks, cold brew and nitro, blended energy drinks, Dirty Pop sodas, refreshers, smoothies, teas, kids' drinks, hot breakfast, and treats - with thousands of flavor combinations." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does 151 Coffee have a drive-thru?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every 151 Coffee store is a dedicated drive-thru built for speed, so you can get a great-tasting drink fast without leaving your car." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does 151 Coffee sell gift cards?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can purchase 151 Coffee gift cards and check your gift card balance directly on our website." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is 151 Coffee hiring?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. 151 Coffee is growing quickly and is regularly hiring fun, passionate people. Visit our Careers page to view openings and apply." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Scroll-reveal animations: set a flag BEFORE first paint so elements start
+         hidden only when JS + motion are available (no flash, fully accessible). -->
+    <script>
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-anim');
+      }
+    </script>
+    <style>
+      .js-anim :where(
+        .hero-content h1, .hero-buttons,
+        .featured-visual, .featured-text,
+        .features .section-header, .feature-card,
+        .cta-content,
+        .spaces .section-header,
+        .pricing .section-header, .pricing-card,
+        .amenities .section-header, .special-pricing,
+        .faq .section-header, .faq .faq-list details,
+        .contact .section-header, .contact-form-wrapper
+      ) {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1);
+        will-change: opacity, transform;
+      }
+      .js-anim :where(
+        .hero-content h1, .hero-buttons,
+        .featured-visual, .featured-text,
+        .features .section-header, .feature-card,
+        .cta-content,
+        .spaces .section-header,
+        .pricing .section-header, .pricing-card,
+        .amenities .section-header, .special-pricing,
+        .faq .section-header, .faq .faq-list details,
+        .contact .section-header, .contact-form-wrapper
+      ).in {
+        opacity: 1;
+        transform: none;
+      }
+      /* Gentle stagger for grid/group children */
+      .js-anim .hero-buttons { transition-delay: .15s; }
+      .js-anim .featured-text { transition-delay: .1s; }
+      .js-anim .features-grid .feature-card:nth-child(2) { transition-delay: .12s; }
+      .js-anim .pricing-grid .pricing-card:nth-child(2) { transition-delay: .08s; }
+      .js-anim .pricing-grid .pricing-card:nth-child(3) { transition-delay: .16s; }
+      .js-anim .pricing-grid .pricing-card:nth-child(4) { transition-delay: .24s; }
+      .js-anim .faq .faq-list details:nth-child(2) { transition-delay: .06s; }
+      .js-anim .faq .faq-list details:nth-child(3) { transition-delay: .12s; }
+      .js-anim .faq .faq-list details:nth-child(4) { transition-delay: .18s; }
+      .js-anim .faq .faq-list details:nth-child(5) { transition-delay: .24s; }
+      .js-anim .faq .faq-list details:nth-child(6) { transition-delay: .30s; }
+      @media (prefers-reduced-motion: reduce) {
+        .js-anim :where(*) { opacity: 1 !important; transform: none !important; transition: none !important; }
+      }
+    </style>
+</head>
+<body id="top">
+    <div class="loading-bar"></div>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#top" class="logo">
+                <img src="images/logo.png" alt="151 Coffee logo" style="width: 3rem; height: auto;">
+                151 Coffee
+            </a>
+            <ul class="nav-links">
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="locations.html" class="nav-link">Locations</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="careers.html" class="nav-link">Careers</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="realestate.html" class="nav-link">Real Estate</a></li>
+                <li><a id="giftCardMobileBtn" href="javascript:void(0);" class="nav-link">Gift Card</a></li>
+            </ul>
+            <a id="giftCardNavBtn" href="javascript:void(0);" class="main-menu-btn">Gift Card</a>
+            <div class="menu-toggle" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div> <video autoplay muted loop playsinline class="hero-bg">
+    <source src="videos/landing_bg.mp4" type="video/mp4"> </video>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>151 Coffee<br><span>It's a Good Day to<br>have a good day</span></h1>
+                <div class="hero-buttons">
+                    <a href="menu.html" class="main-menu-btn2">See Our Menu</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Drink -->
+    <section class="featured-drink">
+        <div class="featured-inner">
+            <div class="featured-visual">
+                <div class="featured-glow"></div>
+                <div class="featured-ring"></div>
+                <img src="images/dot-cake-latte.png" alt="Dot Cake Latte" class="featured-img">
+            </div>
+            <div class="featured-text">
+                <span class="featured-badge">June Featured Drink</span>
+                <h2>Dot Cake<br><span>Latte</span></h2>
+                <p>A celebration in every sip. Our Dot Cake Latte layers rich espresso with sweet, festive flavors that taste just like the real thing. Limited time - treat yourself.</p>
+                <a href="menu.html" class="featured-cta">Explore the Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h1>Check Out Our Menu</h1>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" style="background-image: url('images/drinks1.PNG');">
+                    <div class="card-content">
+                        <h3>Drink Menu<p>Over 43,000 Flavor Combinations</p></h3>
+                        <a href="menu.html" class="menu-btn">Drink Menu</a>
+                    </div>
+                </div>
+                <div class="feature-card" style="background-image: url('images/food1.jpg');">
+                    <div class="card-content">
+                        <h3>Food Menu<p style="color: var(--red)">Select Locations Only!</p></h3>
+                        <a href="menu.html#hotfood" class="menu-btn">Food Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container" style="z-index: 1">
+            <div class="cta-content">
+                <h2>We're Looking For Passionate People.</h2>
+                <p>151 Coffee is not your typical coffee shop.  Fun and happiness drive our culture and music drives our speed, that&rsquo;s why we live by the 151 motto &ldquo;it&rsquo;s a good day to have a good day.&rdquo;</p>
+                <div class="cta-buttons">
+                    <a href="careers.html" class="btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spaces Section -->
+    <section class="spaces" id="spaces">
+        <div class="container">
+            <div class="section-header">
+                <h1>Find Your Location</h1>
+            </div>
+            <div class="locator">
+                <div class="locator__panel">
+                    <div class="locator__search">
+                        <input type="text" id="locator-search" aria-label="Search locations by city, state, or zip" placeholder="Search by city, state, or zip...">
+                    </div>
+                    <div class="locator__list" id="locator-list"></div>
+                </div>
+                <div class="locator__map" id="locator-map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h1>Hear it from our customers!</h1>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card featured">
+                    <div class="plan-price"><br><br>"<span class="price-amount">Love 151 Coffee! My order is always the caramel blondie! It comes out perfect every time! Love the efficiency of the staff as well!"</span></div>
+                    <h3 class="plan-name">Asha J.</h3>
+                </div>
+                <div class="pricing-card featured1">
+                    <div class="plan-price"><br><br>"<span class="price-amount">2nd time coming back and coffee has been awesome! The service from the team members was very friendly and they offered some awesome recommendations."</span></div>
+                    <h3 class="plan-name">Alejandro C.</h3>
+                </div>
+                <div class="pricing-card featured2">
+                    <div class="plan-price"><br><br>"<span class="price-amount">Always friendly and efficient service. My pumpkin pie latte was perfectly made, and this reliable drive-thru spot continues to impress."</span></div>
+                    <h3 class="plan-name">Irene V.</h3>
+                </div>
+                <div class="pricing-card featured3">
+                    <div class="plan-price"><br><br>"<span class="price-amount">Fast service good drinks. Peach smoothie and Carmel macchiato are the best on a hot day. Usually a line but they are fast to take orders outside and with a split drive through it goes fast"</span></div>
+                    <h3 class="plan-name">Clark P.</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities" id="amenities">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="font-size: 3rem;">brewing the next billion-dollar coffee brand</h2>
+            </div>
+            <div class="amenities-grid">
+                <div class="special-pricing">
+                    <h2>get first dibs on <br>owning 151 coffee</h2><br>
+                    <p>151 Coffee's founder, Mark Wattles, has invested over <b>$15 Million</b> of his money to create the brand and build the first 15 stores. 151 is now <b>raising additional capital to kick off its growth stage.</b> Before we open this investment opportunity to the public, we&rsquo;re letting <b>our most loyal fans &ndash; YOU &ndash; GET FIRST DIBS ON OWNING 151 COFFEE.</b></p>
+                    <div class="special-features">
+                        <div class="special-feature">
+                            <span class="special-feature-number">$15 Million</span>
+                            <span class="special-feature-label">Invested by Founder</span>
+                        </div>
+                        <div class="special-feature">
+                            <span class="special-feature-number">500 Stores</span>
+                            <span class="special-feature-label">By the End of 2028</span>
+                        </div>
+                        <div class="special-feature">
+                            <span class="special-feature-number">$17 Million</span>
+                            <span class="special-feature-label">Revenue 2025</span>
+                        </div>
+                    </div>
+                    <div>
+                        <br><a href="#contact" class="btn-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <style>
+            .faq { background: var(--black); padding: var(--section-pad); }
+            .faq .faq-list { max-width: 820px; margin: 2.5rem auto 0; display: flex; flex-direction: column; gap: 1rem; }
+            .faq details {
+                background: rgba(255,255,255,0.04);
+                border: 1px solid rgba(255,255,255,0.08);
+                border-radius: 14px;
+                padding: 1.1rem 1.4rem;
+                transition: border-color 0.2s;
+            }
+            .faq details[open] { border-color: rgba(230,57,70,0.45); }
+            .faq summary {
+                font-family: 'Inter', sans-serif;
+                font-weight: 700;
+                font-size: 1.02rem;
+                color: #fff;
+                cursor: pointer;
+                list-style: none;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+            }
+            .faq summary::-webkit-details-marker { display: none; }
+            .faq summary::after { content: '+'; color: var(--red); font-size: 1.5rem; line-height: 1; flex-shrink: 0; transition: transform 0.2s; }
+            .faq details[open] summary::after { transform: rotate(45deg); }
+            .faq details p {
+                font-family: 'Inter', sans-serif;
+                font-size: 0.97rem;
+                line-height: 1.7;
+                color: rgba(255,255,255,0.66);
+                margin: 0.9rem 0 0;
+            }
+        </style>
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <details open>
+                    <summary>What is 151 Coffee?</summary>
+                    <p>151 Coffee is a drive-thru coffee concept founded in 2017. We serve the best-tasting handcrafted coffee, cold brew, and blended energy drinks faster than anyone - all built around our motto, "It's a good day to have a good day."</p>
+                </details>
+                <details>
+                    <summary>Where is 151 Coffee located?</summary>
+                    <p>We operate 15+ drive-thru locations across the Dallas-Fort Worth metro in Texas and in Kansas, including Lawrence, Manhattan, and Overland Park. Check our <a href="locations.html" style="color:var(--red);">locations page</a> to find the store nearest you.</p>
+                </details>
+                <details>
+                    <summary>What does 151 Coffee serve?</summary>
+                    <p>Our menu includes handcrafted espresso drinks, cold brew and nitro, blended energy drinks, Dirty Pop sodas, refreshers, smoothies, teas, kids' drinks, hot breakfast, and treats - with thousands of flavor combinations. See the full <a href="menu.html" style="color:var(--red);">menu</a>.</p>
+                </details>
+                <details>
+                    <summary>Does 151 Coffee have a drive-thru?</summary>
+                    <p>Yes. Every 151 Coffee store is a dedicated drive-thru built for speed, so you can get a great-tasting drink fast without leaving your car.</p>
+                </details>
+                <details>
+                    <summary>Does 151 Coffee sell gift cards?</summary>
+                    <p>Yes. You can purchase 151 Coffee gift cards and check your gift card balance directly here on our website.</p>
+                </details>
+                <details>
+                    <summary>Is 151 Coffee hiring?</summary>
+                    <p>Yes. We're growing quickly and regularly hiring fun, passionate people. Visit our <a href="careers.html" style="color:var(--red);">Careers page</a> to view openings and apply.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h1>Contact Us</h1>
+            </div>
+            <div class="contact-form-wrapper">
+                <form class="contact-form">
+                    <div class="form-header">
+                        <h3>Everyone Loves Coffee</h3>
+                        <p>Good experience? Event idea? Collaboration? Let us know here.</p>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="First" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Last" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit"><span>Submit</span></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content" style="padding: 2rem; border: 2px solid var(--red); border-radius: 24px;">
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="https://www.workstream.us/j/224b40b5/151-coffee?referer_source=https%3A%2F%2Fwww.151coffee.com%2F" target="_blank" rel="noopener noreferrer">Careers</a></li>
+                        <li><a href="#contact">Partnerships</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social-section">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.tiktok.com/@151coffee" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                        <li><a href="https://www.facebook.com/151coffee/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/151coffee/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/151-coffee" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:Contact@151Coffee.com">Contact</a></li>
+                        <li><a href="tel:+16823252124">Call Us</a></li>
+                        <li><a href="mailto:Contact@151Coffee.com">Support</a></li>
+                        <li><a href="mailto:Contact@151Coffee.com">Check Gift Card</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="https://www.facebook.com/151coffee/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                    <a href="https://www.tiktok.com/@151coffee" target="_blank" rel="noopener noreferrer" aria-label="TikTok">tt</a>
+                    <a href="https://www.linkedin.com/company/151-coffee" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                    <a href="https://www.instagram.com/151coffee/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+                </div>
+                <div class="footer-gc">
+                    <button id="giftCardFooterBtn" class="gc-btn">Check Gift Card Balance</button>
+                </div>
+                <div class="footer-credits">
+                    <p>&copy; 151 Coffee, LLC. It's a Good Day to Have a Good Day.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Gift Card Modal -->
+    <div id="giftCardModal" class="modal">
+        <div class="modal-content">
+            <button id="closeGiftCardModal" class="modal-close">&times;</button>
+            <div class="crisp"><iframe src="https://giftcards-151coffee-orders.crispnow.com" style="width: 100%; height: 650px; border: none;"></iframe></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="locator.js"></script>
+    <script src="script.js"></script>
+    <script src="animations.js"></script>
+    <script src="cookie-consent.js"></script>
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', user => {
+          if (!user) window.netlifyIdentity.on('login', () => document.location.href = '/admin/');
+        });
+      }
+    </script>
+</body>
+</html>
